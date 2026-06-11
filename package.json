@@ -1,0 +1,77 @@
+{
+  "name": "fintrack-ai",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Gestão de despesas pessoais com IA",
+  "main": "main.cjs",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "start": "electron .",
+    "build": "vite build",
+    "dist": "electron-builder",
+    "build:windows": "node windows/build-windows.js",
+    "cap:init": "npx cap init",
+    "cap:add-android": "npx cap add android",
+    "cap:sync": "npm run build && npx cap sync",
+    "cap:open": "npx cap open android",
+    "apk:build": "npm run cap:sync && cd android && ./gradlew assembleDebug"
+  },
+  "keywords": [
+    "finance",
+    "ai",
+    "manager",
+    "capacitor",
+    "android"
+  ],
+  "author": "FinTrack AI Team",
+  "license": "ISC",
+  "devDependencies": {
+    "@capacitor/cli": "^8.2.0",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "autoprefixer": "^10.5.0",
+    "electron": "^41.0.3",
+    "electron-builder": "^26.8.1",
+    "jsdom": "^29.1.1",
+    "postcss": "^8.5.15",
+    "tailwindcss": "^3.4.19",
+    "vitest": "^4.1.7"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@google/genai": "^1.46.0",
+    "@heroicons/react": "^2.2.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "recharts": "^3.8.0",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.2",
+    "xlsx": "^0.18.5"
+  },
+  "build": {
+    "appId": "com.fintrack.ai",
+    "productName": "FinTrack AI",
+    "directories": {
+      "output": "windows"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "files": [
+      "dist/**/*",
+      "main.cjs",
+      "preload.cjs",
+      "package.json"
+    ],
+    "asar": true
+  }
+}
